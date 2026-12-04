@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DC Prediction — AC / DC Loadline & LLC Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>DC Prediction</h1>
+      <span>AC / DC Loadline &amp; LLC Simulator</span>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>MSI LLC Presets (Z690 Tomahawk)</h2>
+        <div class="presets" id="presets">
+          <button class="preset-btn" data-llc="0.01">Mode 1</button>
+          <button class="preset-btn" data-llc="0.10">Mode 2</button>
+          <button class="preset-btn" data-llc="0.25">Mode 3</button>
+          <button class="preset-btn" data-llc="0.50">Mode 4</button>
+          <button class="preset-btn active" data-llc="0.72">Mode 5</button>
+          <button class="preset-btn" data-llc="0.90">Mode 6</button>
+          <button class="preset-btn" data-llc="1.05">Mode 7</button>
+          <button class="preset-btn" data-llc="1.20">Mode 8</button>
+        </div>
+
+        <h2>VRM &amp; SVID Parameters</h2>
+
+        <div class="control">
+          <div class="control-top">
+            <span>Base V/F (51x)</span>
+            <span class="val-badge" id="vBaseVal">1.290 V</span>
+          </div>
+          <input type="range" id="vBase" min="1.150" max="1.420" step="0.005" value="1.290" />
+        </div>
+
+        <div class="control">
+          <div class="control-top">
+            <span>Voltage Offset</span>
+            <span class="val-badge" id="offsetVal">+0.000 V</span>
+          </div>
+          <input type="range" id="offset" min="-0.150" max="0.150" step="0.005" value="0.000" />
+        </div>
+
+        <div class="control">
+          <div class="control-top">
+            <span>AC Loadline (mOhm / BIOS)</span>
+            <span class="val-badge" id="acVal">0.10 mOhm (10)</span>
+          </div>
+          <input type="range" id="ac" min="0.01" max="1.20" step="0.01" value="0.10" />
+        </div>
+
+        <div class="control">
+          <div class="control-top">
+            <span>DC Loadline (mOhm / BIOS)</span>
+            <span class="val-badge" id="dcVal">0.72 mOhm (72)</span>
+          </div>
+          <input type="range" id="dc" min="0.01" max="1.20" step="0.01" value="0.72" />
+        </div>
+
+        <div class="control">
+          <div class="control-top">
+            <span>LLC Impedance (mOhm)</span>
+            <span class="val-badge" id="llcVal">0.72 mOhm</span>
+          </div>
+          <input type="range" id="llc" min="0.01" max="1.30" step="0.01" value="0.72" />
+        </div>
+
+        <div class="control">
+          <div class="control-top">
+            <span>Load Point (Iout)</span>
+            <span class="val-badge" id="curVal">132 A</span>
+          </div>
+          <input type="range" id="cur" min="5" max="200" step="1" value="132" />
+        </div>
+
+        <div class="toggle-row">
+          <span>TVB Voltage Optimizations (30°C &rarr; 70°C @ 140A)</span>
+          <input type="checkbox" id="tvb" checked />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="metrics">
+          <div class="metric-box">
+            <div class="metric-label">Voltages at <span id="mCur">132</span> A (<span id="mTemp">68</span>°C)</div>
+            <div class="metric-value" style="color: var(--cyan);" id="mVid">1.205 V</div>
+            <div class="metric-sub" id="mSubVolt">VOUT: 1.205 V | VCore: 1.180 V</div>
+          </div>
+
+          <div class="metric-box">
+            <div class="metric-label">Real Power (VOUT &times; I)</div>
+            <div class="metric-value" style="color: var(--orange);" id="mRealPwr">159.1 W</div>
+            <div class="metric-sub" id="mCorePwr">VCore Power: 155.8 W | TVB: -3 mV</div>
+          </div>
+
+          <div class="metric-box">
+            <div class="metric-label">IA Cores Power (VID &times; I_SVID)</div>
+            <div class="metric-value" id="mIaPwr">159.1 W</div>
+            <div class="metric-sub" id="mDiffPwr">Power error: +0.0 W</div>
+          </div>
+        </div>
+
+        <div class="status-bar status-ok" id="statusBar">
+          DC &approx; LLC calibrated (&Delta; 0.00 mOhm): Core VID matches VOUT, power reporting accurate.
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="vrmChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
